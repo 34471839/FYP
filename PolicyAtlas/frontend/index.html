@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Policy Atlas · Harbour Town</title>
+  <link rel="stylesheet" href="town.css" /><link rel="icon" href="logo.svg" />
+  <header>
+    <div class="brand">≋</div>
+    <b>Policy Atlas</b><span>/ Society simulator</span
+    ><i id="connection" role="status">Connecting…</i
+    ><a href="research.html">Research lab ↗</a>
+  </header>
+  <main>
+    <div class="row between">
+      <div>
+        <div class="eyebrow"><span id="townId">Population sandbox</span></div>
+        <h1>Harbour Town</h1>
+      </div>
+      <div class="row">
+        <strong id="clock"></strong><button id="pause">Pause</button
+        ><select id="speed" aria-label="Simulation speed">
+          <option value="1">1× speed</option>
+          <option value="4">4× speed</option>
+          <option value="12">12× speed</option></select
+        ><button id="jump">Go to day 56</button><button id="fork">Branch</button
+        ><button id="reset">New town</button
+        ><button id="library">Saved towns</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="world">
+        <canvas
+          id="map"
+          aria-label="Interactive isometric town. Click a walker to inspect their life, drag to pan or scroll to zoom."
+        ></canvas>
+        <div class="overlay stamp">HARBOUR DISTRICT · 10,000 RESIDENTS</div>
+        <div class="overlay mappad">N ↗</div>
+        <div class="overlay legend">
+          ● Daily life &nbsp;
+          <span style="color: #ac4c22">● Seeking care</span> &nbsp;
+          <span style="color: #00645b">● Recovering</span>
+        </div>
+        <div class="zooms">
+          <button id="minus" aria-label="Zoom out">−</button
+          ><button id="home" aria-label="Fit map">⌂</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="panel policy">
+          <div class="eyebrow">Town council</div>
+          <h2>Health policy</h2>
+          <label
+            >Private care voucher <output id="vo"></output
+            ><input
+              id="voucher"
+              type="range"
+              min="0"
+              max="35"
+              value="0"
+              step="5" /></label
+          ><label
+            >Public visits per day <output id="so"></output
+            ><input
+              id="slots"
+              type="range"
+              min="20"
+              max="150"
+              value="54" /></label
+          ><button class="primary" id="apply">Apply policy</button>
+          <div id="notice" role="alert"></div>
+          <div id="status" role="status"></div>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">Resident inspector</div>
+          <h2 id="name"></h2>
+          <form id="lookup">
+            <input
+              id="personNumber"
+              type="number"
+              min="1"
+              max="10000"
+              required
+              placeholder="Resident ID"
+              aria-label="Resident number"
+            /><button>Find</button>
+          </form>
+          <div id="profile"></div>
+          <div class="row">
+            <button id="follow">Follow</button
+            ><button id="case">Find care case</button
+            ><button id="memorial">Memorial</button>
+          </div>
+          <ul class="trail" id="history"></ul>
+        </div>
+      </aside>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="row between summary">
+      <a id="export" href="#">Export daily CSV ↓</a
+      ><span>Original policy · RM0 voucher · 54 public visits/day</span>
+    </div>
+    <dialog id="saved">
+      <div class="row between">
+        <h2>Saved towns</h2>
+        <button onclick="this.closest('dialog').close()">Close</button>
+      </div>
+      <div id="runs"></div>
+    </dialog>
+    <details>
+      <summary>Model assumptions &amp; controls</summary>
+      <p>
+        Drag to pan, scroll to zoom, click a moving resident to inspect them.
+        The map shows people outdoors and the selected resident. Residents share
+        buildings. Queues are represented at facility entrances. Speeds control
+        simulation time. New town starts the same synthetic population at day 1.
+        Branch copies completed days into a new town with its own policy
+        history. Both start paused. A day runs for 24 seconds at 1×. The clock
+        pauses after 8 seconds without updates. Every day is saved
+        automatically, up to day 365.
+      </p>
+      <p>
+        Illustrative coastal town. Java resolves care decisions once per day.
+        Street movement illustrates daily routines. The Research lab uses a
+        separate regional model. Age, routines, income, illness, recovery and
+        mortality use synthetic scenario parameters. A private visit costs RM35.
+        Untreated illness can resolve or worsen. Severe prolonged illness raises
+        a simulated risk of death. A funeral follows two days later. The
+        comparison town continues from day one with 54 public visits per day and
+        no voucher, using the same random draws per resident and day. Metrics
+        count cumulative visits, current waiting residents and cumulative
+        deaths. These outputs are for classroom exploration.
+      </p>
+    </details>
+  </main>
+  <script src="map-town.js"></script>
+  <script src="town.js"></script>
+</html>

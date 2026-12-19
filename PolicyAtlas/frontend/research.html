@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#122e32" />
+    <title>Policy Atlas · Healthcare Simulation</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <div id="shell">
+      <aside id="sidebar">
+        <div class="brand">
+          <img src="logo.svg" alt="" /><span
+            >Policy Atlas<small>Health systems research</small></span
+          >
+        </div>
+        <nav aria-label="Workspace">
+          <a href="/" style="color:#99ecd7;padding:12px;display:block">← Harbour Town</a><div class="nav-label">Workspace</div>
+          <button data-nav="simulation">
+            <i data-icon="grid"></i>Simulation
+          </button>
+          <button data-nav="library">
+            <i data-icon="folder"></i>Scenario library
+          </button>
+          <button data-nav="compare">
+            <i data-icon="compare"></i>Compare scenarios
+          </button>
+          <div class="nav-label">Resources</div>
+          <button data-nav="guide"><i data-icon="book"></i>Model guide</button>
+        </nav>
+        <div class="side-foot">
+          <span class="monogram">P<span>13</span></span>
+          <div>PCS-13<small>FIT3161 research project</small></div>
+        </div>
+      </aside>
+      <div class="body">
+        <header class="topbar">
+          <div>
+            <button
+              id="menu"
+              class="icon-btn mobile"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+            >
+              <i data-icon="menu"></i></button
+            ><i data-icon="panel"></i><span>Workspace</span
+            ><span class="crumb-sep">/</span
+            ><strong id="crumb">Simulation</strong>
+          </div>
+          <span class="national"><span class="flag">🇲🇾</span> Malaysia</span>
+        </header>
+        <main id="main" tabindex="-1"></main>
+        <footer>
+          Policy Atlas <span>·</span> Malaysian healthcare policy simulation
+        </footer>
+      </div>
+    </div>
+    <dialog id="modal"><div class="modal-body"></div></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

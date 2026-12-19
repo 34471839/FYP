@@ -1,0 +1,6 @@
+H2 Database Engine 2.3.232, copyright 2004-2024 H2 Group.
+The unmodified H2 JAR is distributed under Eclipse Public License 1.0 (see EPL-1.0.html).
+Upstream binary and sources:
+https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar
+https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232-sources.jar
+https://github.com/h2database/h2database/tree/version-2.3.232

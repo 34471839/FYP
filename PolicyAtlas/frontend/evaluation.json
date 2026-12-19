@@ -1,0 +1,119 @@
+{
+  "targetCount": 6,
+  "withinTolerance": 0,
+  "allWithinTolerance": false,
+  "targets": [
+    {
+      "name": "B40 outpatient",
+      "observed": 43.9,
+      "simulated": 16.179611048153426,
+      "surveyCI95": [
+        37.57,
+        50.49
+      ],
+      "simulationCI95": [
+        15.059907212525266,
+        17.299314883781587
+      ],
+      "errorPP": -27.720388951846573,
+      "withinTolerance": false
+    },
+    {
+      "name": "M40 outpatient",
+      "observed": 64.5,
+      "simulated": 22.789396911611107,
+      "surveyCI95": [
+        55.51,
+        72.49
+      ],
+      "simulationCI95": [
+        21.65080538649853,
+        23.927988436723684
+      ],
+      "errorPP": -41.71060308838889,
+      "withinTolerance": false
+    },
+    {
+      "name": "T20 outpatient",
+      "observed": 59.4,
+      "simulated": 19.136122826709876,
+      "surveyCI95": [
+        40.36,
+        75.96
+      ],
+      "simulationCI95": [
+        18.036460902800172,
+        20.23578475061958
+      ],
+      "errorPP": -40.263877173290126,
+      "withinTolerance": false
+    },
+    {
+      "name": "B40 inpatient",
+      "observed": 21.2,
+      "simulated": 0,
+      "surveyCI95": [
+        14.76,
+        29.5
+      ],
+      "simulationCI95": [
+        0,
+        0
+      ],
+      "errorPP": -21.2,
+      "withinTolerance": false
+    },
+    {
+      "name": "M40 inpatient",
+      "observed": 39,
+      "simulated": 0,
+      "surveyCI95": [
+        27.03,
+        52.4
+      ],
+      "simulationCI95": [
+        0,
+        0
+      ],
+      "errorPP": -39,
+      "withinTolerance": false
+    },
+    {
+      "name": "T20 inpatient",
+      "observed": 51.6,
+      "simulated": 19.06297554220546,
+      "surveyCI95": [
+        26.13,
+        76.24
+      ],
+      "simulationCI95": [
+        18.436178074541672,
+        19.68977300986925
+      ],
+      "errorPP": -32.537024457794544,
+      "withinTolerance": false
+    }
+  ],
+  "params": {
+    "wc": 0.039258328499272466,
+    "protection": [
+      0.9002498793881387,
+      0.8110312454402447,
+      1
+    ],
+    "alpha": 0.1,
+    "beta": 0.5,
+    "tau": 7,
+    "weight": 10
+  },
+  "candidates": 250,
+  "trainingReplications": 7500,
+  "assessmentReplications": 30,
+  "modelVersion": "1.0.0",
+  "sourceHash": "ae2b7e70d4de83d43cfbc766be6fbfc36e4f120a36396ac19685724ab3986526",
+  "selected": "local-002",
+  "trainingSSE": 0.7110623843803004,
+  "assessmentSSE": 0.7158472139231689,
+  "note": "Private use among service users. NHMS reports 2022 state income bands. A best fit can still miss empirical targets.",
+  "source": "https://iku.nih.gov.my/images/nhms2023/report-nhms-2023.pdf"
+}
